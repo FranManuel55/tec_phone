@@ -1,0 +1,117 @@
+---
+const items = [
+  {
+    feature: 'Garantía',
+    nuevo: 'Apple 12 meses',
+    usado: '90 días escrita',
+    highlight: 'both',
+  },
+  {
+    feature: 'Precio',
+    nuevo: 'Premium',
+    usado: 'Hasta 40% menos',
+    highlight: 'usado',
+  },
+  {
+    feature: 'Estado',
+    nuevo: 'Sellado de fábrica',
+    usado: '+30 puntos de control',
+    highlight: 'both',
+  },
+  {
+    feature: 'Batería',
+    nuevo: '100%',
+    usado: '+80% asegurado',
+    highlight: 'nuevo',
+  },
+  {
+    feature: 'Accesorios',
+    nuevo: 'Caja original + cable',
+    usado: 'Cable USB-C nuevo',
+    highlight: 'both',
+  },
+  {
+    feature: 'Para quién',
+    nuevo: 'Última tecnología',
+    usado: 'Mejor relación calidad/precio',
+    highlight: 'both',
+  },
+];
+---
+
+<section id="comparacion" class="py-20 md:py-28 relative overflow-hidden">
+  <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <div class="reveal flex justify-center mb-4">
+        <span class="eyebrow"><span class="dot"></span>Nuevo vs Usado</span>
+      </div>
+      <h2 class="reveal text-3xl md:text-5xl font-display font-bold tracking-tightest mb-4 text-balance" style="--reveal-delay: 100ms;">
+        ¿Cuál te conviene más?
+      </h2>
+      <p class="reveal text-accent/65 text-lg" style="--reveal-delay: 200ms;">
+        Los dos son una excelente compra. Acá la diferencia.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 lg:gap-6 mb-6">
+      <div class="reveal card-premium p-8" style="--reveal-delay: 100ms;">
+        <div class="flex items-center gap-3 mb-1">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand to-brand-2 flex items-center justify-center shadow-lg shadow-brand/30">
+            <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
+            </svg>
+          </div>
+          <span class="text-xs uppercase tracking-widest text-accent/50">Línea</span>
+        </div>
+        <h3 class="font-display font-bold text-2xl md:text-3xl mb-2">iPhone Nuevo</h3>
+        <p class="text-accent/60 text-sm mb-5">Sellado de fábrica con garantía oficial Apple de 12 meses.</p>
+        <a href="#catalogo" class="inline-flex items-center gap-2 text-sm font-medium text-accent hover:gap-3 transition-all">
+          Ver nuevos
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+      </div>
+
+      <div class="reveal card-premium p-8" style="--reveal-delay: 200ms;">
+        <div class="flex items-center gap-3 mb-1">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-success to-emerald-700 flex items-center justify-center shadow-lg shadow-success/30">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+            </svg>
+          </div>
+          <span class="text-xs uppercase tracking-widest text-accent/50">Línea</span>
+        </div>
+        <h3 class="font-display font-bold text-2xl md:text-3xl mb-2">iPhone Usado verificado</h3>
+        <p class="text-accent/60 text-sm mb-5">+30 puntos de control y garantía escrita de 90 días.</p>
+        <a href="#catalogo" class="inline-flex items-center gap-2 text-sm font-medium text-accent hover:gap-3 transition-all">
+          Ver usados
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="reveal card-premium overflow-hidden" style="--reveal-delay: 300ms;">
+      <div class="grid grid-cols-3 px-6 py-4 border-b border-white/[0.06] text-xs uppercase tracking-widest text-accent/40">
+        <div>Característica</div>
+        <div class="text-center">Nuevo</div>
+        <div class="text-center">Usado</div>
+      </div>
+      {items.map((row) => (
+        <div class="grid grid-cols-3 px-6 py-4 border-b border-white/[0.04] last:border-0 items-center hover:bg-white/[0.02] transition-colors">
+          <div class="text-sm font-medium text-accent/80">{row.feature}</div>
+          <div class="text-center text-sm">
+            <span class={row.highlight === 'usado' ? 'text-accent/55' : 'text-accent font-medium'}>{row.nuevo}</span>
+          </div>
+          <div class="text-center text-sm">
+            <span class={row.highlight === 'nuevo' ? 'text-accent/55' : 'text-accent font-medium'}>{row.usado}</span>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

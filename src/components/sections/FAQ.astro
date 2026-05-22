@@ -1,0 +1,88 @@
+---
+import { SITE_CONFIG } from '../../data/siteConfig';
+
+const faqs = [
+  {
+    question: '¿Los iPhones nuevos tienen garantía?',
+    answer: 'Sí. Todos los iPhones nuevos sellados poseen garantía oficial de Apple de 12 meses. Dentro de la caja viene el cable USB y el manual de usuario.',
+  },
+  {
+    question: '¿Qué garantía ofrecen en iPhones usados?',
+    answer: 'Garantía escrita de 90 días en todos los equipos usados que vendemos. Si algo falla, te lo resolvemos. La garantía cubre defectos de hardware, no daños por agua ni golpes.',
+  },
+  {
+    question: '¿Cómo es el proceso de compra?',
+    answer: 'Contactanos por WhatsApp, te asesoramos según tu presupuesto, elegís el equipo, coordinamos el pago, y lo enviamos o lo retirás en persona. Simple y sin vueltas.',
+  },
+  {
+    question: '¿Hacen envíos a todo el país?',
+    answer: 'Sí, enviamos a todo Argentina mediante empresas de mensajería confiables. El costo del envío corre por tu cuenta y lo coordinamos antes de confirmar la compra.',
+  },
+  {
+    question: '¿Los precios están en dólares o pesos?',
+    answer: 'Trabajamos con precio en dólares y aceptamos pago en pesos al tipo de cambio del día. Te decimos el monto exacto antes de que confirmes.',
+  },
+  {
+    question: '¿Cómo sé que el equipo está en buen estado?',
+    answer: 'Cada equipo usado pasa por un control de más de 30 puntos: batería, pantalla, cámaras, Face ID, speaker, micrófono, botones, conectividad. Solo vendemos equipos que pasan todas las pruebas.',
+  },
+  {
+    question: '¿Puedo ver el equipo antes de comprarlo?',
+    answer: 'Sí, si estás en Mendoza o Neuquén podés acercarte a ver el equipo. También podemos mandarte fotos y videos reales por WhatsApp antes de que decidas.',
+  },
+  {
+    question: '¿Venden accesorios también?',
+    answer: 'Sí, tenemos fundas, vidrios templados, cargadores y demás accesorios. Preguntanos lo que necesites.',
+  },
+];
+---
+
+<section id="faq" class="py-20 md:py-28 relative overflow-hidden">
+  <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[500px] h-[400px] bg-brand/8 rounded-full blur-[120px] pointer-events-none"></div>
+
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+    <div class="text-center mb-12">
+      <div class="reveal flex justify-center mb-4">
+        <span class="eyebrow"><span class="dot"></span>FAQ</span>
+      </div>
+      <h2 class="reveal text-3xl md:text-5xl font-display font-bold tracking-tightest mb-4 text-balance" style="--reveal-delay: 100ms;">
+        Preguntas <span class="gradient-text">frecuentes</span>
+      </h2>
+      <p class="reveal text-accent/65 text-lg" style="--reveal-delay: 200ms;">
+        ¿Tenés otra duda? Escribinos por WhatsApp y te respondemos al toque.
+      </p>
+    </div>
+
+    <div class="space-y-3" id="faq-accordion">
+      {faqs.map((faq, index) => (
+        <details class="reveal group card-premium overflow-hidden" style={`--reveal-delay: ${index * 40}ms;`}>
+          <summary class="flex items-center justify-between cursor-pointer p-5 md:p-6 font-medium list-none hover:bg-white/[0.03] transition-colors gap-4">
+            <span class="font-display text-base md:text-lg">{faq.question}</span>
+            <div class="shrink-0 w-8 h-8 rounded-full border border-white/15 flex items-center justify-center group-open:bg-accent group-open:border-accent group-open:text-primary transition-all">
+              <svg class="w-4 h-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </summary>
+          <div class="px-5 md:px-6 pb-5 md:pb-6 pt-0 text-accent/65 text-sm leading-relaxed">
+            {faq.answer}
+          </div>
+        </details>
+      ))}
+    </div>
+
+    <div class="mt-10 text-center">
+      <a
+        href={SITE_CONFIG.warrantyUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2 text-sm text-accent/60 hover:text-accent transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+        Consultá la garantía oficial de Apple
+      </a>
+    </div>
+  </div>
+</section>

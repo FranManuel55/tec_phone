@@ -1,0 +1,102 @@
+---
+const features = [
+  {
+    icon: 'shield-check',
+    title: 'Garantía escrita',
+    description: '90 días en usados verificados. Los nuevos vienen con garantía oficial Apple de 12 meses.',
+    accent: 'from-brand to-brand-2',
+  },
+  {
+    icon: 'refresh-cw',
+    title: 'Equipos verificados',
+    description: 'Cada iPhone pasa +30 puntos de control: batería, pantalla, cámara, Face ID y más.',
+    accent: 'from-success to-emerald-700',
+  },
+  {
+    icon: 'truck',
+    title: 'Envíos a todo el país',
+    description: 'Packaging seguro y rastreo en tiempo real. Llega en 24-72 horas según destino.',
+    accent: 'from-brand-2 to-brand-3',
+  },
+  {
+    icon: 'message-circle',
+    title: 'Asesoría real',
+    description: 'Te ayudamos a elegir el equipo ideal según tu presupuesto. Sin presión de venta.',
+    accent: 'from-warning to-orange-500',
+  },
+  {
+    icon: 'credit-card',
+    title: 'Pagá como quieras',
+    description: 'Transferencia, efectivo o Mercado Pago. Dólar o pesos al cambio del día.',
+    accent: 'from-brand to-cyan-400',
+  },
+  {
+    icon: 'smartphone',
+    title: 'Stock siempre fresco',
+    description: 'Desde un iPhone 11 hasta el último iPhone 17. Catálogo actualizado a diario.',
+    accent: 'from-brand-3 to-rose-700',
+  },
+];
+---
+
+<section id="beneficios" class="py-20 md:py-28 relative overflow-hidden">
+  <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-brand-2/8 rounded-full blur-[120px] pointer-events-none"></div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <div class="reveal flex justify-center mb-4">
+        <span class="eyebrow"><span class="dot"></span>Beneficios</span>
+      </div>
+      <h2 class="reveal text-3xl md:text-5xl font-display font-bold tracking-tightest mb-4 text-balance" style="--reveal-delay: 100ms;">
+        Comprar con nosotros es
+        <span class="gradient-text">simple y seguro</span>
+      </h2>
+      <p class="reveal text-accent/65 text-lg" style="--reveal-delay: 200ms;">
+        Más de 500 ventas exitosas y +120 reseñas 5★ nos respaldan.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      {features.map((feature, i) => (
+        <article class="reveal card-premium card-glow p-6 group" style={`--reveal-delay: ${i * 60}ms;`}>
+          <div class={`relative w-12 h-12 rounded-2xl bg-gradient-to-br ${feature.accent} flex items-center justify-center mb-5 shadow-lg`}>
+            <div class="absolute inset-0 rounded-2xl opacity-50 blur-lg bg-gradient-to-br {feature.accent}"></div>
+            {feature.icon === 'shield-check' && (
+              <svg class="relative w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            )}
+            {feature.icon === 'refresh-cw' && (
+              <svg class="relative w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            )}
+            {feature.icon === 'truck' && (
+              <svg class="relative w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1" />
+              </svg>
+            )}
+            {feature.icon === 'message-circle' && (
+              <svg class="relative w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+              </svg>
+            )}
+            {feature.icon === 'credit-card' && (
+              <svg class="relative w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />
+              </svg>
+            )}
+            {feature.icon === 'smartphone' && (
+              <svg class="relative w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+              </svg>
+            )}
+          </div>
+          <h3 class="font-display font-semibold text-lg mb-2">{feature.title}</h3>
+          <p class="text-sm text-accent/60 leading-relaxed">{feature.description}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

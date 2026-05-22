@@ -1,11 +1,64 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import Navbar from '../components/layout/Navbar.astro';
+import Footer from '../components/layout/Footer.astro';
+import FloatingWhatsApp from '../components/layout/FloatingWhatsApp.astro';
+import BackToTop from '../components/layout/BackToTop.astro';
+import Hero from '../components/sections/Hero.astro';
+import TrustBar from '../components/sections/TrustBar.astro';
+import Features from '../components/sections/Features.astro';
+import Process from '../components/sections/Process.astro';
+import Compare from '../components/sections/Compare.astro';
+import About from '../components/sections/About.astro';
+import Reviews from '../components/sections/Reviews.astro';
+import FAQ from '../components/sections/FAQ.astro';
+import CTA from '../components/sections/CTA.astro';
+import Contact from '../components/sections/Contact.astro';
+import Catalog from '../components/Catalog';
 ---
 
 <Layout>
-	<Welcome />
+  <Navbar />
+  <main>
+    <Hero />
+    <TrustBar />
+    <Features />
+    <Process />
+
+    <section id="catalogo" class="py-20 md:py-28 relative overflow-hidden">
+      <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[400px] bg-brand-2/8 rounded-full blur-[120px] pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div class="text-center mb-14">
+          <div class="reveal flex justify-center mb-4">
+            <span class="eyebrow"><span class="dot"></span>Catálogo · stock vivo</span>
+          </div>
+          <h2 class="reveal text-3xl md:text-5xl font-display font-bold tracking-tightest mb-4 text-balance" style="--reveal-delay: 100ms;">
+            Encontrá tu
+            <span class="gradient-text-brand">próximo equipo</span>
+          </h2>
+          <p class="reveal text-accent/65 text-lg max-w-2xl mx-auto" style="--reveal-delay: 200ms;">
+            iPhones usados y nuevos, iPad, MacBook y Apple Watch. Filtros instantáneos.
+          </p>
+        </div>
+        <div class="reveal" style="--reveal-delay: 300ms;">
+          <Catalog client:visible />
+        </div>
+      </div>
+    </section>
+
+    <Compare />
+    <About />
+    <Reviews />
+    <FAQ />
+    <CTA />
+    <Contact />
+  </main>
+  <Footer />
+  <FloatingWhatsApp />
+  <BackToTop />
 </Layout>
+
+<style is:global>
+  @import '../styles/globals.css';
+</style>

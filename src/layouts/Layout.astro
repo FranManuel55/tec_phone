@@ -1,23 +1,198 @@
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Tec Phone AR - iPhones nuevos y usados con garantía. MacBooks, iPads, Apple Watch y accesorios. Calidad, garantía y confianza." />
+    <meta name="keywords" content="iPhone, MacBook, Apple Watch, celulares, tecnología, Mendoza, Neuquén, Argentina" />
+    <meta name="author" content="Tec Phone AR" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#000000" />
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+    <meta property="og:title" content="Tec Phone AR - iPhones y productos Apple" />
+    <meta property="og:description" content="iPhones nuevos y usados con garantía. MacBooks, iPads, Apple Watch y accesorios." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tec-phone.ar" />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:locale" content="es_AR" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tec Phone AR - iPhones y productos Apple" />
+    <meta name="twitter:description" content="iPhones nuevos y usados con garantía. MacBooks, iPads, Apple Watch y accesorios." />
+    <meta name="twitter:image" content="/og-image.jpg" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="canonical" href="https://tec-phone.ar" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <title>Tec Phone AR - iPhones y productos Apple con garantía</title>
+
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Tec Phone AR",
+        "description": "Venta de iPhones nuevos y usados, MacBooks, iPads, Apple Watch y accesorios con garantía",
+        "url": "https://tec-phone.ar",
+        "telephone": "+5492613305777",
+        "email": "contacto@tecphone.ar",
+        "image": "https://tec-phone.ar/og-image.jpg",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mendoza",
+          "addressRegion": "Mendoza",
+          "addressCountry": "AR"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Mendoza" },
+          { "@type": "City", "name": "Neuquén" },
+          { "@type": "City", "name": "Cinco Saltos" }
+        ],
+        "openingHoursSpecification": {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "09:00",
+          "closes": "20:00"
+        },
+        "priceRange": "$$",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "127"
+        }
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Los iPhones nuevos tienen garantía?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, todos los iPhones nuevos sellados poseen garantía oficial de Apple de 12 meses."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué garantía ofrecen en iPhones usados?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Garantía escrita de 90 días en todos los equipos usados verificados."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo es el proceso de compra?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Contactanos por WhatsApp, te asesoramos, coordinamos el pago y el envío o retiro en persona."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Hacen envíos a todo el país?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Sí, enviamos a todo Argentina mediante empresas de mensajería confiables."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Los precios están en dólares o pesos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Trabajamos con precio en dólares y aceptamos pago en pesos al tipo de cambio del día."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-primary text-accent antialiased selection:bg-brand/30">
+    <div id="scroll-progress"></div>
+    <slot />
+
+    <script is:inline>
+      (() => {
+        const progress = document.getElementById('scroll-progress');
+        const updateProgress = () => {
+          const h = document.documentElement;
+          const scrolled = h.scrollTop / (h.scrollHeight - h.clientHeight);
+          if (progress) progress.style.width = (scrolled * 100) + '%';
+        };
+        window.addEventListener('scroll', updateProgress, { passive: true });
+        updateProgress();
+
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduce && 'IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                io.unobserve(e.target);
+              }
+            });
+          }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+          const observe = () => {
+            document.querySelectorAll('.reveal, .reveal-scale').forEach((el) => {
+              if (!el.classList.contains('is-visible')) io.observe(el);
+            });
+          };
+          observe();
+          new MutationObserver(observe).observe(document.body, { childList: true, subtree: true });
+        } else {
+          document.querySelectorAll('.reveal, .reveal-scale').forEach((el) => el.classList.add('is-visible'));
+        }
+
+        document.addEventListener('mousemove', (e) => {
+          const cards = document.querySelectorAll('.product-card');
+          cards.forEach((card) => {
+            const rect = card.getBoundingClientRect();
+            const inside = e.clientX >= rect.left && e.clientX <= rect.right &&
+                           e.clientY >= rect.top && e.clientY <= rect.bottom;
+            if (inside) {
+              card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+              card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+            }
+          });
+        }, { passive: true });
+
+        const counters = document.querySelectorAll('[data-counter]');
+        if (counters.length && 'IntersectionObserver' in window) {
+          const cio = new IntersectionObserver((entries) => {
+            entries.forEach((e) => {
+              if (!e.isIntersecting) return;
+              const el = e.target;
+              const target = parseFloat(el.dataset.counter);
+              const suffix = el.dataset.suffix || '';
+              const decimals = parseInt(el.dataset.decimals || '0', 10);
+              const duration = 1600;
+              const start = performance.now();
+              const animate = (now) => {
+                const p = Math.min(1, (now - start) / duration);
+                const eased = 1 - Math.pow(1 - p, 3);
+                const value = target * eased;
+                el.textContent = value.toFixed(decimals).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + suffix;
+                if (p < 1) requestAnimationFrame(animate);
+              };
+              requestAnimationFrame(animate);
+              cio.unobserve(el);
+            });
+          }, { threshold: 0.4 });
+          counters.forEach((c) => cio.observe(c));
+        }
+      })();
+    </script>
+  </body>
+</html>

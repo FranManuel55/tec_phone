@@ -1,0 +1,134 @@
+---
+import { NAV_ITEMS, SITE_CONFIG } from '../../data/siteConfig';
+---
+
+<header
+  id="site-header"
+  class="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
+>
+  <div id="header-bg" class="absolute inset-0 transition-all duration-300 border-b border-transparent"></div>
+  <nav class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 md:h-18">
+      <a href="/" class="flex items-center gap-2.5 text-xl font-display font-bold tracking-tight group">
+        <div class="relative w-9 h-9 rounded-xl bg-gradient-to-br from-white to-gray-300 flex items-center justify-center shadow-lg transition-transform group-hover:scale-105">
+          <span class="text-primary font-bold text-sm">TP</span>
+          <span class="absolute inset-0 rounded-xl bg-gradient-to-tr from-brand/30 via-transparent to-brand-2/30 opacity-0 group-hover:opacity-100 transition-opacity"></span>
+        </div>
+        <span class="hidden sm:inline tracking-tight">TEC PHONE<span class="text-accent/40 ml-1">.AR</span></span>
+      </a>
+
+      <div class="hidden md:flex items-center gap-1 absolute left-1/2 -translate-x-1/2 glass rounded-full px-2 py-1.5">
+        {NAV_ITEMS.map((item) => (
+          <a
+            href={item.href}
+            class="text-sm font-medium text-accent/70 hover:text-accent transition-colors duration-200 px-4 py-1.5 rounded-full hover:bg-white/[0.08]"
+          >
+            {item.label}
+          </a>
+        ))}
+      </div>
+
+      <div class="flex items-center gap-2">
+        <a
+          href={`https://wa.me/${SITE_CONFIG.phone.mendoza}?text=Hola!%20Vi%20su%20web%20y%20me%20interesa%20un%20producto`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-2 bg-accent text-primary px-4 py-2 rounded-full text-sm font-semibold hover:scale-105 transition-transform duration-200 shadow-lg shadow-white/10"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          <span>Comprar</span>
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          class="md:hidden p-2 text-accent hover:bg-white/10 rounded-lg transition-colors"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+        >
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div
+    id="mobile-menu"
+    class="md:hidden fixed inset-x-0 top-16 bottom-0 z-40 glass-strong border-t border-white/10 transition-all duration-300 opacity-0 pointer-events-none -translate-y-2"
+  >
+    <div class="max-w-7xl mx-auto px-4 py-6 space-y-1">
+      {NAV_ITEMS.map((item, i) => (
+        <a
+          href={item.href}
+          class="mobile-link flex items-center justify-between py-4 px-4 rounded-2xl text-lg font-medium text-accent/80 hover:text-accent hover:bg-white/[0.05] transition-all border-b border-white/5 last:border-0"
+          style={`transition-delay: ${i * 30}ms`}
+        >
+          <span>{item.label}</span>
+          <svg class="w-5 h-5 text-accent/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+          </svg>
+        </a>
+      ))}
+      <div class="pt-6 space-y-3">
+        <a
+          href={`https://wa.me/${SITE_CONFIG.phone.mendoza}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 bg-accent text-primary px-4 py-3.5 rounded-full font-semibold w-full"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+          </svg>
+          WhatsApp Mendoza
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const header = document.getElementById('site-header');
+    const headerBg = document.getElementById('header-bg');
+    const onScroll = () => {
+      if (window.scrollY > 12) {
+        headerBg?.classList.add('bg-primary/75', 'backdrop-blur-xl', '!border-white/[0.06]');
+      } else {
+        headerBg?.classList.remove('bg-primary/75', 'backdrop-blur-xl', '!border-white/[0.06]');
+      }
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+    let open = false;
+    const setMenu = (state) => {
+      open = state;
+      if (open) {
+        menu?.classList.remove('opacity-0', 'pointer-events-none', '-translate-y-2');
+        menu?.classList.add('opacity-100', 'translate-y-0');
+        iconOpen?.classList.add('hidden');
+        iconClose?.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      } else {
+        menu?.classList.add('opacity-0', 'pointer-events-none', '-translate-y-2');
+        menu?.classList.remove('opacity-100', 'translate-y-0');
+        iconOpen?.classList.remove('hidden');
+        iconClose?.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+      btn?.setAttribute('aria-expanded', String(open));
+    };
+    btn?.addEventListener('click', () => setMenu(!open));
+    menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  })();
+</script>
